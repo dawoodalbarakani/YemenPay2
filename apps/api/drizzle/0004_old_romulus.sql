@@ -1,0 +1,1 @@
+-- No-op: schema correction incorporated into the initial Payment Core migration.

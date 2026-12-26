@@ -1,0 +1,58 @@
+{
+  "name": "yemenpay",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspace=packages/contracts && npm run build --workspace=packages/ywsp-contracts && npm run build --workspace=apps/api && npm run build --workspace=apps/wallet-sandbox && npm run build --workspace=apps/admin && npm run build --workspace=apps/web",
+    "dev": "node scripts/dev-stack.mjs",
+    "start": "node scripts/dev-stack.mjs",
+    "dev:api": "(test -f packages/contracts/dist/index.js || npm run build --workspace=packages/contracts) && (test -f apps/api/dist/main.js || npm run build --workspace=apps/api) && API_PORT=4000 API_HOST=127.0.0.1 node apps/api/dist/main.js",
+    "dev:admin": "npm run dev --workspace=apps/admin",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "dev:wallet-sandbox": "npm run build --workspace=packages/ywsp-contracts && npm run dev --workspace=apps/wallet-sandbox",
+    "lint": "npm run lint --workspace=packages/contracts && npm run lint --workspace=packages/ywsp-contracts && npm run lint --workspace=apps/api && npm run lint --workspace=apps/wallet-sandbox && npm run lint --workspace=apps/admin && npm run lint --workspace=apps/web",
+    "typecheck": "npm run build --workspace=packages/contracts && npm run build --workspace=packages/ywsp-contracts && npm run typecheck --workspace=apps/api && npm run typecheck --workspace=apps/wallet-sandbox && npm run typecheck --workspace=apps/admin && npm run typecheck --workspace=apps/web",
+    "test": "npm run build --workspace=packages/contracts && npm run test --workspace=apps/api",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,yml,yaml,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,json,yml,yaml,md}\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "prettier": "^3.4.2",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.3"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1.3.6",
+    "@radix-ui/react-dropdown-menu": "^2.3.1",
+    "@radix-ui/react-label": "^2.1.21",
+    "@radix-ui/react-select": "^2.5.1",
+    "@radix-ui/react-separator": "^1.2.4",
+    "@radix-ui/react-slot": "^1.5.4",
+    "@radix-ui/react-switch": "^1.4.6",
+    "@radix-ui/react-tabs": "^1.2.6",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: yemenpay-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: yemenpay
+      POSTGRES_PASSWORD: yemenpay
+      POSTGRES_DB: yemenpay
+    ports:
+      - "5432:5432"
+    volumes:
+      - yemenpay-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yemenpay -d yemenpay"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  ywsp-postgres:
+    image: postgres:17-alpine
+    container_name: yemenpay-ywsp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ywsp
+      POSTGRES_PASSWORD: ywsp-local-only
+      POSTGRES_DB: ywsp
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - yemenpay-ywsp-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ywsp -d ywsp"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    container_name: yemenpay-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  yemenpay-postgres:
+  yemenpay-ywsp-postgres:
